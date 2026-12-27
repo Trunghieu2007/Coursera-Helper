@@ -5,14 +5,8 @@ const STRINGS = {
     subtitle: "Helps you rush through courses efficiently.",
     autoCopy: "Auto copy",
     autoCopyHint: "Copy questions when a lesson page opens.",
-    autoCopyDelay: "Auto copy delay",
-    autoCopyDelayHint: "Waits this long after a lesson page opens before copying, so the quiz has finished drawing its choices. Used only while Auto copy is on.",
-    delayUnit: "s",
-    delaySpoken: "seconds",
-    autoReload: "Auto reload after skip",
-    autoReloadHint: "Reload the page when a skip run finishes.",
-    autoInfoUpdate: "Auto info update",
-    autoInfoUpdateHint: "Refresh the dashboard when you open or switch Coursera pages.",
+    includePrompt: "Include sample prompt",
+    includePromptHint: "On: prepend the sample instructions to the copied questions. Off: copy only the raw question text.",
     requestMode: "Skip mode for standalone modules",
     requestModeHint: "Applies to the standalone skip modules only. Step by step waits between items; Instant does not.",
     requestModeNames: { sequential: "Step by step", instant: "Instant" },
@@ -22,8 +16,8 @@ const STRINGS = {
     courseTools: "Standalone skip modules",
     generalSettings: "General settings",
     copyButton: "Copy all questions to send AI models",
-    skipAllButton: "Skip all courses step by step (recommended)",
-    skipAllInstantButton: "Skip all courses instantly",
+    skipAllButton: "Skip sequentially",
+    skipAllInstantButton: "Skip instantly",
     skipAllBusy: "Skip all courses is already running.",
     skipAllStarting: "Scanning the course, then skipping every item that can be skipped…",
     skipAllRunning: (params) => `Skipped ${params.done} of ${params.total} items.`,
@@ -48,6 +42,7 @@ const STRINGS = {
     copyFailed: "Copy failed. Reload the page and try again.",
     accountFallbackName: "Coursera account",
     accountUnknown: "The signed-in Coursera account could not be read. Reload the page.",
+    dashboardTitle: "Dashboard",
     userInformation: "User information",
     noticeTitle: "Just installed or updated?",
     noticeHint: "Reload the Coursera page and this extension once so the panel can read your account and progress.",
@@ -68,7 +63,7 @@ const STRINGS = {
     noData: "No data",
     collapse: "Collapse",
     expand: "Expand",
-    completeVideosButton: "Skip lecture videos",
+    completeVideosButton: "Skip videos",
     videoStarting: "Looking for the lecture videos of this course…",
     videoRunning: (params) => `Completed ${params.done} of ${params.total} lecture videos.`,
     videoDone: (params) => `Completed ${params.completed} of ${params.total} lecture videos. Reload the page to see the checkmarks.` + skippedTail("videoSkipped", params) + alreadyTail("videoAlready", params),
@@ -179,14 +174,8 @@ const STRINGS = {
     subtitle: "Giúp bạn hoàn thành khoá học nhanh gọn.",
     autoCopy: "Tự động sao chép",
     autoCopyHint: "Sao chép câu hỏi ngay khi mở trang bài tập.",
-    autoCopyDelay: "Độ trễ tự sao chép",
-    autoCopyDelayHint: "Chờ chừng này sau khi mở trang bài tập mới sao chép, để bài kiểm tra kịp vẽ xong phương án. Chỉ dùng khi Tự động sao chép đang bật.",
-    delayUnit: "giây",
-    delaySpoken: "giây",
-    autoReload: "Tự động tải lại sau khi bỏ qua",
-    autoReloadHint: "Tải lại trang khi lượt bỏ qua kết thúc.",
-    autoInfoUpdate: "Tự động cập nhật thông tin",
-    autoInfoUpdateHint: "Làm mới Bảng tin khi bạn mở hoặc chuyển trang Coursera.",
+    includePrompt: "Gửi kèm prompt mẫu",
+    includePromptHint: "Bật: thêm hướng dẫn mẫu trước nội dung sao chép. Tắt: chỉ gửi nguyên văn bản câu hỏi đã sao chép.",
     requestMode: "Chế độ bỏ qua cho các chức năng độc lập",
     requestModeHint: "Chỉ áp dụng cho các chức năng bỏ qua độc lập bên trên: từng bước chờ giữa các bài, ngay lập tức gửi liền; ưu tiên từng bước.",
     requestModeNames: { sequential: "Từng bước", instant: "Ngay lập tức" },
@@ -196,8 +185,8 @@ const STRINGS = {
     courseTools: "Các chức năng bỏ qua độc lập",
     generalSettings: "Cài đặt chung",
     copyButton: "Sao chép tất cả câu hỏi để gửi AI",
-    skipAllButton: "Bỏ qua toàn bộ khoá học từng bước (khuyến nghị)",
-    skipAllInstantButton: "Bỏ qua toàn bộ khoá học ngay lập tức",
+    skipAllButton: "Bỏ qua từng bước",
+    skipAllInstantButton: "Bỏ qua ngay lập tức",
     skipAllBusy: "Bỏ qua toàn bộ khoá học đang chạy.",
     skipAllStarting: "Đang quét khoá học rồi bỏ qua mọi bài có thể…",
     skipAllRunning: (params) => `Đã bỏ qua ${params.done}/${params.total} bài.`,
@@ -222,6 +211,7 @@ const STRINGS = {
     copyFailed: "Sao chép thất bại. Hãy reload trang rồi thử lại.",
     accountFallbackName: "Tài khoản Coursera",
     accountUnknown: "Không đọc được tài khoản Coursera đang đăng nhập. Hãy reload trang.",
+    dashboardTitle: "Bảng tin",
     userInformation: "Thông tin người dùng",
     noticeTitle: "Mới cài hoặc vừa cập nhật?",
     noticeHint: "Hãy tải lại trang Coursera và tiện ích một lần để Bảng tin đọc được tài khoản và tiến độ.",
@@ -242,7 +232,7 @@ const STRINGS = {
     noData: "Không có dữ liệu",
     collapse: "Thu gọn",
     expand: "Mở rộng",
-    completeVideosButton: "Bỏ qua video bài giảng",
+    completeVideosButton: "Bỏ qua video",
     videoStarting: "Đang tìm video bài giảng của khoá học này…",
     videoRunning: (params) => `Đã hoàn thành ${params.done}/${params.total} video bài giảng.`,
     videoDone: (params) => `Đã hoàn thành ${params.completed}/${params.total} video bài giảng. Reload trang để thấy dấu tick.` + skippedTail("videoSkipped", params) + alreadyTail("videoAlready", params),
@@ -369,28 +359,22 @@ const elements = {
   noticeClose: document.getElementById("noticeClose"),
   staleNotice: document.getElementById("staleNotice"),
   staleReload: document.getElementById("staleReload"),
-  accountCard: document.getElementById("accountCard"),
-  accountZoom: document.getElementById("accountZoom"),
-  accountBody: document.getElementById("accountBody"),
-  accountSync: document.getElementById("accountSync"),
+  dashboardCard: document.getElementById("dashboardCard"),
+  dashboardZoom: document.getElementById("dashboardZoom"),
+  dashboardBody: document.getElementById("dashboardBody"),
+  dashboardSync: document.getElementById("dashboardSync"),
   accountPhoto: document.getElementById("accountPhoto"),
   accountFallback: document.getElementById("accountFallback"),
   accountName: document.getElementById("accountName"),
   accountEmail: document.getElementById("accountEmail"),
   accountMessage: document.getElementById("accountMessage"),
-  learningCard: document.getElementById("learningCard"),
-  learningZoom: document.getElementById("learningZoom"),
-  learningBody: document.getElementById("learningBody"),
-  learningSync: document.getElementById("learningSync"),
+  learningSection: document.getElementById("learningSection"),
+  courseSection: document.getElementById("courseSection"),
   learningName: document.getElementById("learningName"),
   learningPercent: document.getElementById("learningPercent"),
   learningBar: document.getElementById("learningBar"),
   learningFill: document.getElementById("learningFill"),
   learningCaption: document.getElementById("learningCaption"),
-  courseCard: document.getElementById("courseCard"),
-  courseZoom: document.getElementById("courseZoom"),
-  courseBody: document.getElementById("courseBody"),
-  courseSync: document.getElementById("courseSync"),
   courseName: document.getElementById("courseName"),
   coursePercent: document.getElementById("coursePercent"),
   courseBar: document.getElementById("courseBar"),
@@ -399,11 +383,7 @@ const elements = {
   typesToggle: document.getElementById("typesToggle"),
   overviewTypes: document.getElementById("overviewTypes"),
   autoCopy: document.getElementById("autoCopy"),
-  autoCopyDelay: document.getElementById("autoCopyDelay"),
-  autoCopyDelayValue: document.getElementById("autoCopyDelayValue"),
-  autoCopyDelayTicks: document.getElementById("autoCopyDelayTicks"),
-  autoReload: document.getElementById("autoReload"),
-  autoInfoUpdate: document.getElementById("autoInfoUpdate"),
+  includePrompt: document.getElementById("includePrompt"),
   languagePicker: document.getElementById("languagePicker"),
   themePicker: document.getElementById("themePicker"),
   requestModePicker: document.getElementById("requestModePicker"),
@@ -430,9 +410,7 @@ const elements = {
 const accountGlyph = elements.accountFallback.firstElementChild;
 
 const CARD_VIEWS = [
-  { key: "account", zoom: "accountZoom", body: "accountBody", sync: "accountSync" },
-  { key: "learning", zoom: "learningZoom", body: "learningBody", sync: "learningSync" },
-  { key: "course", zoom: "courseZoom", body: "courseBody", sync: "courseSync" }
+  { key: "dashboard", zoom: "dashboardZoom", body: "dashboardBody", sync: "dashboardSync" }
 ];
 
 const SECTION_VIEWS = [
@@ -441,32 +419,23 @@ const SECTION_VIEWS = [
   { key: "settings", zoom: "settingsZoom", body: "settingsBody" }
 ];
 
-const SYNC_LABELS = { none: "noData", stale: "notSynced", syncing: "syncing", synced: "synced" };
-
-const COPY_DELAY_MIN = 1;
-const COPY_DELAY_MAX = 5;
-const COPY_DELAY_DEFAULT = 3;
-
-// the same range the content script accepts, so a hand-edited storage key cannot leave the
-// slider showing a number the page will never use
-function copyDelaySetting(value) {
-  const seconds = Math.round(Number(value));
-  if (!Number.isFinite(seconds) || seconds < COPY_DELAY_MIN || seconds > COPY_DELAY_MAX) {
-    return COPY_DELAY_DEFAULT;
-  }
-  return seconds;
-}
+// one combined status for the Dashboard: "Not synced" until a fresh read arrives,
+// "Syncing" while connecting, "Synced" on a fresh read, "Not synced" again when stale
+const SYNC_LABELS = { none: "notSynced", stale: "notSynced", syncing: "syncing", synced: "synced" };
 
 let settings = {
   autoCopy: false,
-  autoCopyDelay: COPY_DELAY_DEFAULT,
+  // always on, hidden from settings: wait 3 seconds before auto copy
+  autoCopyDelay: true,
+  includePrompt: true,
   language: "en",
   theme: "system",
   requestMode: "sequential",
-  autoReload: false,
+  // always on, hidden from settings
+  autoReload: true,
   autoInfoUpdate: true,
   noticeHidden: false,
-  collapsedCards: { account: false, learning: false, course: false },
+  collapsedCards: { dashboard: false },
   collapsedSections: { quickActions: false, skipModules: false, settings: false, lessonTypes: false }
 };
 let lastStatus = { key: "idle", params: 0, kind: "default" };
@@ -738,9 +707,7 @@ function applyLanguage() {
     if (typeof value === "string") node.textContent = value;
   });
   elements.autoCopy.setAttribute("aria-label", text.autoCopy);
-  elements.autoCopyDelay.setAttribute("aria-label", text.autoCopyDelay);
-  elements.autoReload.setAttribute("aria-label", text.autoReload);
-  elements.autoInfoUpdate.setAttribute("aria-label", text.autoInfoUpdate);
+  elements.includePrompt.setAttribute("aria-label", text.includePrompt);
   elements.noticeClose.setAttribute("aria-label", text.noticeClose);
   refreshSegments();
   renderStatus();
@@ -748,32 +715,12 @@ function applyLanguage() {
   renderLearning();
   renderCourse();
   renderCollapse();
-  renderCopyDelay();
   renderStaleNotice();
 }
 
 // save the settings
 async function saveSettings() {
   await chrome.storage.local.set(settings);
-}
-
-// one tick per choice, so the five stops read as a set of options rather than a continuous scale
-function buildDelayTicks() {
-  elements.autoCopyDelayTicks.textContent = "";
-  for (let seconds = COPY_DELAY_MIN; seconds <= COPY_DELAY_MAX; seconds++) {
-    elements.autoCopyDelayTicks.appendChild(document.createElement("span"));
-  }
-}
-
-// the chip and the filled part of the track follow the thumb while it moves, and the text
-// alternative is what a screen reader reads back instead of the bare number
-function renderCopyDelay() {
-  const text = strings();
-  const seconds = copyDelaySetting(elements.autoCopyDelay.value);
-  const ratio = (seconds - COPY_DELAY_MIN) / (COPY_DELAY_MAX - COPY_DELAY_MIN);
-  elements.autoCopyDelay.style.setProperty("--ratio", String(ratio));
-  elements.autoCopyDelayValue.textContent = seconds + " " + text.delayUnit;
-  elements.autoCopyDelay.setAttribute("aria-valuetext", seconds + " " + text.delaySpoken);
 }
 
 // read the settings and build the three segmented controls when the panel opens
@@ -783,7 +730,7 @@ async function initialize() {
   let stored = {};
   try {
     stored = await chrome.storage.local.get([
-      "autoCopy", "autoCopyDelay", "language", "theme", "requestMode", "autoReload", "autoInfoUpdate",
+      "autoCopy", "includePrompt", "language", "theme", "requestMode",
       "collapsedCards", "collapsedSections", "noticeHidden"
     ]) || {};
   } catch {}
@@ -793,18 +740,18 @@ async function initialize() {
     ? stored.collapsedSections : {};
   settings = {
     autoCopy: stored.autoCopy === true,
-    autoCopyDelay: copyDelaySetting(stored.autoCopyDelay),
+    autoCopyDelay: true,
+    includePrompt: stored.includePrompt !== false,
     // a stored key the table inherited instead of defining ("__proto__") is not a language
     language: Object.hasOwn(STRINGS, stored.language) ? stored.language : "en",
     theme: ["system", "light", "dark"].includes(stored.theme) ? stored.theme : "system",
     requestMode: stored.requestMode === "instant" ? "instant" : "sequential",
-    autoReload: stored.autoReload === true || stored.autoReload === "on",
-    autoInfoUpdate: stored.autoInfoUpdate !== false,
+    autoReload: true,
+    autoInfoUpdate: true,
     noticeHidden: stored.noticeHidden === true,
     collapsedCards: {
-      account: collapsed.account === true,
-      learning: collapsed.learning === true,
-      course: collapsed.course === true
+      dashboard: collapsed.dashboard === true
+        || collapsed.account === true || collapsed.learning === true || collapsed.course === true
     },
     collapsedSections: {
       quickActions: sections.quickActions === true,
@@ -814,11 +761,7 @@ async function initialize() {
     }
   };
   elements.autoCopy.checked = settings.autoCopy;
-  buildDelayTicks();
-  elements.autoCopyDelay.value = settings.autoCopyDelay;
-  renderCopyDelay();
-  elements.autoReload.checked = settings.autoReload;
-  elements.autoInfoUpdate.checked = settings.autoInfoUpdate;
+  elements.includePrompt.checked = settings.includePrompt;
   elements.reloadNotice.hidden = settings.noticeHidden;
   elements.badge.textContent = "v" + chrome.runtime.getManifest().version;
 
@@ -939,6 +882,22 @@ function renderSync(node, state) {
   node.dataset.state = SYNC_LABELS[state] ? state : "none";
 }
 
+// one status badge for the merged Dashboard: blue/green while connecting, green as soon as
+// a fresh read arrives, yellow when only stale values remain, red when nothing was read yet.
+// Each progress frame is gated by its own fresh read: a widget that is not synced stays
+// hidden even when the other one is synced (including the initial load).
+function renderDashboardSync() {
+  const states = [accountView.state, learningView.state, courseView.state];
+  const progressSynced = learningView.state === "synced" || courseView.state === "synced";
+  let state = "none";
+  if (states.includes("syncing")) state = "syncing";
+  else if (progressSynced) state = "synced";
+  else if (states.includes("stale")) state = "stale";
+  renderSync(elements.dashboardSync, state);
+  elements.learningSection.hidden = learningView.state !== "synced";
+  elements.courseSection.hidden = courseView.state !== "synced";
+}
+
 // draw the account card. The page values are written as text and the photo only as an https
 // source, so a page that lies about its own account gains nothing here
 function renderAccount() {
@@ -973,7 +932,7 @@ function renderAccount() {
     elements.accountMessage.textContent = message;
     elements.accountMessage.hidden = !message;
   }
-  renderSync(elements.accountSync, accountView.state);
+  renderDashboardSync();
 }
 
 // the last account this panel read stays on screen when the current page cannot answer it
@@ -1020,7 +979,7 @@ function renderLearning() {
   elements.learningCaption.textContent = shown
     ? text.overviewCaption({ count: learningView.count })
     : "";
-  renderSync(elements.learningSync, learningView.state);
+  renderDashboardSync();
 }
 
 // the course card keeps the same shape: N/A and an empty bar on a page that is not a course
@@ -1053,7 +1012,7 @@ function renderCourse() {
   } else {
     elements.courseCaption.textContent = "";
   }
-  renderSync(elements.courseSync, courseView.state);
+  renderDashboardSync();
 }
 
 // a lesson type turns red at none done, green at all done and blends between the two on the way
@@ -1841,26 +1800,9 @@ elements.autoCopy.addEventListener("change", async () => {
   await saveSettings();
 });
 
-// the readout moves with the thumb and the setting is saved when the control is released,
-// so dragging does not write a storage change at every step
-elements.autoCopyDelay.addEventListener("input", renderCopyDelay);
-
-elements.autoCopyDelay.addEventListener("change", async () => {
-  settings.autoCopyDelay = copyDelaySetting(elements.autoCopyDelay.value);
-  elements.autoCopyDelay.value = settings.autoCopyDelay;
-  renderCopyDelay();
+elements.includePrompt.addEventListener("change", async () => {
+  settings.includePrompt = elements.includePrompt.checked;
   await saveSettings();
-});
-
-elements.autoReload.addEventListener("change", async () => {
-  settings.autoReload = elements.autoReload.checked;
-  await saveSettings();
-});
-
-elements.autoInfoUpdate.addEventListener("change", async () => {
-  settings.autoInfoUpdate = elements.autoInfoUpdate.checked;
-  await saveSettings();
-  if (settings.autoInfoUpdate) refreshDashboard();
 });
 
 elements.noticeClose.addEventListener("click", async () => {

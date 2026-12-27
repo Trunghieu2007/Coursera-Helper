@@ -102,21 +102,25 @@ const DECLARED_TYPES = {
 
 let lastAutoCopyUrl = "";
 let pendingAutoCopyUrl = "";
-let settings = { autoCopy: false, autoCopyDelay: DEFAULT_COPY_DELAY };
+let settings = { autoCopy: false, autoCopyDelay: DEFAULT_COPY_DELAY, includePrompt: true };
 
-// the wait before an auto copy, in whole seconds of the range the panel offers. The delay is a
-// stored value like any other, so a number outside the five choices - or one that is not a
-// number at all - becomes the default again rather than an arbitrary timer
+// the 1..5 second slider became a checkbox: checked (or a legacy 1..5 value) waits 3 seconds,
+// unchecked copies immediately
 function copyDelay(value) {
+    if (value === true) return DEFAULT_COPY_DELAY;
     const seconds = Math.round(Number(value));
-    if (!Number.isFinite(seconds) || seconds < MIN_COPY_DELAY || seconds > MAX_COPY_DELAY) return DEFAULT_COPY_DELAY;
-    return seconds;
+    if (Number.isFinite(seconds) && seconds >= MIN_COPY_DELAY && seconds <= MAX_COPY_DELAY) return DEFAULT_COPY_DELAY;
+    return 0;
 }
 
 // read the saved settings once per page and keep them in memory
 function loadSettings() {
-    return chrome.storage.local.get(["autoCopy", "autoCopyDelay"]).then((stored) => {
-        settings = { autoCopy: stored.autoCopy === true, autoCopyDelay: copyDelay(stored.autoCopyDelay) };
+    return chrome.storage.local.get(["autoCopy", "autoCopyDelay", "includePrompt"]).then((stored) => {
+        settings = {
+            autoCopy: stored.autoCopy === true,
+            autoCopyDelay: copyDelay(stored.autoCopyDelay),
+            includePrompt: stored.includePrompt !== false
+        };
     });
 }
 
@@ -824,9 +828,10 @@ async function extractQuestions() {
 // the markdown of a question the way it was written
 const COPY_PROMPT = 'Reply only "questionNumber. answer", no explanation. Choice: option position (1-based) + exact text, commas for multiple; numeric/text/essay: content only; code: fenced block under the number, same language; math stays $...$.\n$...$ = math, ``` = code, ![alt](url) = figure you cannot open - use only the alt, answer "?" if the figure is required.';
 
-// the clipboard text: the instructions first, a blank line, then the questions as JSON
+// the clipboard text: the sample instructions first (when enabled), then the questions as JSON
 function buildText(questions) {
-    return COPY_PROMPT + "\n\n" + JSON.stringify(questions, null, 2);
+    const body = JSON.stringify(questions, null, 2);
+    return settings.includePrompt ? COPY_PROMPT + "\n\n" + body : body;
 }
 
 // write text to the clipboard, with an execCommand fallback when the clipboard API is blocked
@@ -1019,6 +1024,7 @@ function startPageSettings() {
         if (area !== "local") return;
         if (changes.autoCopy) settings.autoCopy = changes.autoCopy.newValue === true;
         if (changes.autoCopyDelay) settings.autoCopyDelay = copyDelay(changes.autoCopyDelay.newValue);
+        if (changes.includePrompt) settings.includePrompt = changes.includePrompt.newValue !== false;
 
         if (settings.autoCopy && changes.autoCopy && changes.autoCopy.newValue === true) {
             lastAutoCopyUrl = "";

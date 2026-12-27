@@ -177,7 +177,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   border: 3px solid var(--bg);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--border-strong);
 }
 
@@ -185,7 +185,7 @@ body {
 .card.credit-card {
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 3px;
   background:
     radial-gradient(140px 100px at 92% -10%, var(--hero-glow-a), transparent 72%),
     radial-gradient(170px 120px at 4% 118%, var(--hero-glow-b), transparent 72%),
@@ -268,7 +268,7 @@ body {
   width: 30px;
   height: 30px;
   border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 9px;
+  border-radius: 3px;
   background: #FFFFFF;
   box-shadow: 0 4px 12px rgba(0, 22, 60, 0.30);
   color: var(--primary);
@@ -317,7 +317,7 @@ body {
   align-self: center;
   padding: 3px 7px;
   border: 1px solid rgba(255, 255, 255, 0.30);
-  border-radius: 7px;
+  border-radius: 3px;
   background: rgba(0, 22, 60, 0.30);
   color: #EAF2FC;
   font-size: 9.5px;
@@ -337,7 +337,7 @@ body {
 .card {
   padding: 4px 14px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 3px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -378,7 +378,7 @@ body {
   width: 28px;
   height: 28px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 3px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   color: var(--primary-strong);
@@ -412,7 +412,7 @@ body {
   height: 22px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 3px;
   background: transparent;
   color: var(--text-subtle);
   cursor: pointer;
@@ -478,8 +478,8 @@ body {
 .dash-head {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-height: 24px;
+  gap: 6px;
+  min-height: 16px;
 }
 
 .dash-title {
@@ -500,11 +500,11 @@ body {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 16px;
+  height: 16px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 3px;
   background: var(--surface);
   color: var(--text-secondary);
   cursor: pointer;
@@ -534,8 +534,8 @@ body {
 }
 
 .zoom svg {
-  width: 13px;
-  height: 13px;
+  width: 9px;
+  height: 9px;
 }
 
 .zoom .zoom-in {
@@ -557,7 +557,7 @@ body {
   gap: 5px;
   padding: 2px 7px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--surface);
   color: var(--text-subtle);
   font-size: 9.5px;
@@ -573,9 +573,9 @@ body {
 }
 
 .sync-pill[data-state="none"] {
-  border-color: var(--danger-border);
-  background: var(--danger-soft);
-  color: var(--danger);
+  border-color: var(--warning-border);
+  background: var(--warning-soft);
+  color: var(--warning);
 }
 
 .sync-pill[data-state="stale"] {
@@ -637,7 +637,7 @@ body {
   margin-left: auto;
   padding: 4px 9px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--primary-subtle);
   color: var(--primary-strong);
   font-size: 17px;
@@ -674,7 +674,7 @@ body {
   height: 34px;
   overflow: hidden;
   border: 2px solid var(--blue-100);
-  border-radius: 10px;
+  border-radius: 3px;
   background: linear-gradient(160deg, var(--blue-50), var(--blue-100));
 }
 
@@ -763,7 +763,7 @@ body {
   height: 9px;
   overflow: hidden;
   border: 1px solid var(--track-border);
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--track-bg);
   box-shadow: inset 0 1px 2px rgba(30, 64, 175, 0.08);
 }
@@ -819,7 +819,7 @@ body {
   width: 20px;
   height: 20px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--surface);
   color: var(--text-secondary);
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
@@ -867,13 +867,13 @@ body {
 .types-toggle:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .type-chip {
   padding: 3px 8px;
   border: 1px solid hsl(var(--type-hue, 214) var(--type-border-s) var(--type-border-l));
-  border-radius: 6px;
+  border-radius: 3px;
   background: hsl(var(--type-hue, 214) var(--type-bg-s) var(--type-bg-l));
   color: hsl(var(--type-hue, 214) var(--type-text-s) var(--type-text-l));
   font-size: 10px;
@@ -897,7 +897,7 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin: 10px 0 8px;
+  margin: 7px 0 6px;
 }
 
 .section-head .eyebrow {
@@ -925,7 +925,7 @@ body {
   min-height: 38px;
   padding: 8px 12px;
   border: 1px solid var(--action);
-  border-radius: 10px;
+  border-radius: 3px;
   background: var(--action);
   color: var(--primary-contrast);
   box-shadow: 0 1px 2px rgba(68, 119, 222, 0.22);
@@ -1110,7 +1110,7 @@ body {
   min-width: 40px;
   padding: 1px 7px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 3px;
   background: var(--surface-secondary);
   color: var(--text);
   font-size: 11px;
@@ -1118,80 +1118,6 @@ body {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   text-align: center;
-}
-
-/* delay slider. The control is a native range input, so the arrows, Home, End and Page Up take
-   the five whole seconds without a key handler here, and the value chip mirrors what the field
-   already announces, which is why it is hidden from the accessibility tree */
-
-.slider {
-  --thumb: 8px;
-  --ratio: 0.5;
-  /* the thumb centre keeps half its own width from each end of the track, so the filled part
-     stops under that centre instead of under the raw percentage of the value */
-  --fill: calc(var(--thumb) + var(--ratio) * (100% - var(--thumb) * 2));
-  width: 100%;
-  height: 22px;
-  margin: 0;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.slider::-webkit-slider-runnable-track {
-  height: 6px;
-  border: 1px solid var(--track-border);
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--action) 0 var(--fill), var(--track-bg) var(--fill) 100%);
-}
-
-.slider::-webkit-slider-thumb {
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border: 1px solid var(--primary-hover);
-  border-radius: 5px;
-  background: #FFFFFF;
-  box-shadow: 0 1px 2px rgba(23, 43, 77, 0.22);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.slider:hover::-webkit-slider-thumb {
-  border-color: var(--primary-strong);
-}
-
-.slider:active::-webkit-slider-thumb {
-  border-color: var(--primary-active);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.slider:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-[data-theme="dark"] .slider::-webkit-slider-thumb {
-  background: #E2ECFC;
-  border-color: var(--primary-hover);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-}
-
-/* the five stops the arrows move between, drawn under the track and lined up with the places the
-   thumb can actually hold */
-.slider-ticks {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 7px;
-  margin-top: -2px;
-}
-
-.slider-ticks span {
-  width: 2px;
-  height: 4px;
-  border-radius: 1px;
-  background: var(--border-strong);
 }
 
 /* switch */
@@ -1216,7 +1142,7 @@ body {
   position: absolute;
   inset: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: 3px;
   background: var(--surface-hover);
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
@@ -1228,7 +1154,7 @@ body {
   left: 2px;
   width: 18px;
   height: 18px;
-  border-radius: 6px;
+  border-radius: 3px;
   background: #FFFFFF;
   border: 1px solid var(--border);
   box-shadow: 0 1px 2px rgba(23, 43, 77, 0.22);
@@ -1269,7 +1195,7 @@ body {
   gap: 3px;
   padding: 3px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 3px;
   background: var(--surface-secondary);
 }
 
@@ -1281,7 +1207,7 @@ body {
   min-width: 0;
   padding: 6px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 3px;
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
@@ -1359,7 +1285,7 @@ body {
   margin: 0;
   padding: 8px 11px 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 3px;
   background: var(--surface);
   box-shadow: var(--shadow-md);
   color: var(--text-secondary);
@@ -1408,4 +1334,166 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ------------------------------------------------------------------
+   Square-ish components, merged Dashboard, split Skip buttons,
+   and blue-tick checkboxes replacing the old slider/toggle controls.
+   ------------------------------------------------------------------ */
+
+.header,
+.brand-mark,
+.badge,
+.card,
+.card.credit-card,
+.notice-icon,
+.zoom,
+.sync-pill,
+.btn,
+.segmented,
+.segment,
+.field-value,
+.status,
+.notice-close,
+.progress,
+.avatar,
+.account-glyph,
+.dash-section,
+.dash-percent,
+.types-box,
+.type-chip {
+  border-radius: 3px;
+}
+
+/* merged Dashboard: account frame always shows; the two progress frames appear only when synced */
+.dash-section {
+  padding: 8px 10px 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.dash-section[hidden] {
+  display: none;
+}
+
+.dash-section-label {
+  margin: 0 0 6px;
+  color: var(--text-subtle);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* two skip buttons on one line, split down the middle with the same 7px gap
+   as the horizontal gap between rows */
+.skip-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.skip-split .btn {
+  justify-content: flex-start;
+  gap: 6px;
+  height: 38px;
+  padding: 8px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: none;
+  transform: none;
+}
+
+/* only the last standalone item sits centered on its full-width row */
+#checkGraded {
+  justify-content: center;
+}
+
+.skip-split .btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.skip-split .btn:active {
+  transform: none;
+}
+
+.skip-split .btn:disabled {
+  opacity: 0.55;
+}
+
+/* left: one fast-forward arrow (swapped per request) */
+#skipEverything {
+  --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='black'%3E%3Cpath%20d='M6%204.5L20%2012L6%2019.5Z'/%3E%3C/svg%3E");
+}
+
+/* right: two fast-forward arrows (swapped per request) */
+#skipEverythingInstant {
+  --icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='black'%3E%3Cpath%20d='M2%204.5L10%2012L2%2019.5Z'/%3E%3Cpath%20d='M11.5%204.5L19.5%2012L11.5%2019.5Z'/%3E%3C/svg%3E");
+}
+
+/* checkbox with a blue checkmark (replaces slider and pill switches) */
+.switch {
+  width: 20px;
+  height: 20px;
+}
+
+.track {
+  inset: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 10px;
+  border: solid #FFFFFF;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.14s ease;
+}
+
+.switch input:checked + .track {
+  border-color: #0056D2;
+  background: #0056D2;
+}
+
+/* the old toggle's checked rule painted ::after white; reset it so only the
+   two checkmark strokes show instead of a filled rotated square */
+.switch input:checked + .track::after {
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 10px;
+  border: solid #FFFFFF;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(45deg) scale(1);
+}
+
+[data-theme="dark"] .track {
+  background: #0E1B30;
+  border-color: #4C6E9A;
+}
+
+[data-theme="dark"] .switch input:checked + .track {
+  background: #0056D2;
+  border-color: #4C9AFF;
+}
+
+[data-theme="dark"] .track::after,
+[data-theme="dark"] .switch input:checked + .track::after {
+  background: transparent;
+  border-color: #FFFFFF;
 }
